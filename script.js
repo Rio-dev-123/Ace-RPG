@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 
-let CX, CY;
+let CX = 0, CY = 0;
 
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x1a1a1a);
@@ -52,9 +52,10 @@ function inputCubeDirections() {
     });
 };
 
+inputCubeDirections();
+
 function animate() {
     requestAnimationFrame(animate);
-    inputCubeDirections();
     cube.rotation.x += CX / 100;
     cube.rotation.y += CY / 100;
     renderer.render(scene, camera);
