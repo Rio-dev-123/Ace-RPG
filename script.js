@@ -31,15 +31,30 @@ window.addEventListener('resize', () => {
 
 function inputCubeDirections() {
     window.addEventListener("keydown", (e) => {
-        CX = (e.key === "ArrowUp");
-        CX = -1 * (e.key === "ArrowDown");
-        CY = (e.key === "ArrowRight");
-        CY = -1 * (e.key === "ArrowLeft");
+        if (e.key === "ArrowUp") {
+            CX = 1;
+        }
+        else if (e.key === "ArrowDown") {
+            CX = -1;
+        }
+        else {
+            CX = 0;
+        }
+        if (e.key === "ArrowRight") {
+            CY = 1;
+        }
+        else if (e.key === "ArrowLeft") {
+            CY = -1;
+        }
+        else {
+            CY = 0;
+        }
     });
 };
 
 function animate() {
     requestAnimationFrame(animate);
+    inputCubeDirections();
     cube.rotation.x += CX / 100;
     cube.rotation.y += CY / 100;
     renderer.render(scene, camera);
